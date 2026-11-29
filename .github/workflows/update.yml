@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
+    - cron: "5 2 * * *"
+    - cron: "35 2 * * *"
+    - cron: "5 3 * * *"
+    - cron: "35 3 * * *"
+    - cron: "5 4 * * *"
 concurrency:
   group: update-prices
   cancel-in-progress: false
@@ -27,3 +32,10 @@ jobs:
             git commit -m "update"
             git push
           fi
+      - name: Purge jsDelivr cache
+        continue-on-error: true
+        run: |
+          curl -sS -X POST https://purge.jsdelivr.net/ \
+            -H 'cache-control: no-cache' \
+            -H 'content-type: application/json' \
+            -d '{"path":["/gh/panahi88/sabzehya-data@main/prices.csv","/gh/panahi88/sabzehya-data@main/prices_samen.csv","/gh/panahi88/sabzehya-data@main/prices_rad.csv","/gh/panahi88/sabzehya-data@main/status.csv"]}'
